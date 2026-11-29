@@ -14,6 +14,7 @@ import {
 import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
 import { motion } from "framer-motion";
 import { Toaster, toast } from "react-hot-toast";
+import { CONTACT_LIMITS, CONTACT_SERVICES } from "@/lib/contact";
 
 const info = [
 	{
@@ -47,6 +48,8 @@ const ContactPage: React.FC = () => {
 		service: "",
 		message: "",
 	});
+	// Honeypot, see the API route.
+	const [referralCode, setReferralCode] = useState("");
 
 	const handleSubmit = async (e: React.FormEvent) => {
 		e.preventDefault();
@@ -58,10 +61,13 @@ const ContactPage: React.FC = () => {
 				headers: {
 					"Content-Type": "application/json",
 				},
-				body: JSON.stringify(formData),
+				body: JSON.stringify({ ...formData, referralCode }),
 			});
 
-			if (!response.ok) throw new Error("Failed to send message");
+			if (!response.ok) {
+				const data = await response.json().catch(() => null);
+				throw new Error(data?.error);
+			}
 
 			setFormStatus("success");
 			setFormData({
@@ -79,7 +85,10 @@ const ContactPage: React.FC = () => {
 			}, 1500); // Wait for 1.5 seconds so the user can see the success message
 		} catch (error) {
 			setFormStatus("error");
-			toast.error("Failed to send message. Please try again.");
+			toast.error(
+				(error instanceof Error && error.message) ||
+					"Failed to send message. Please try again."
+			);
 		} finally {
 			setIsSubmitting(false);
 		}
@@ -123,6 +132,8 @@ const ContactPage: React.FC = () => {
 							<div className={`grid grid-cols-1 md:grid-cols-2 gap-6`}>
 								<Input
 									name="firstName"
+									maxLength={CONTACT_LIMITS.firstName}
+									required
 									value={formData.firstName}
 									onChange={handleChange}
 									type="text"
@@ -130,6 +141,7 @@ const ContactPage: React.FC = () => {
 								/>
 								<Input
 									name="lastName"
+									maxLength={CONTACT_LIMITS.lastName}
 									value={formData.lastName}
 									onChange={handleChange}
 									type="text"
@@ -137,6 +149,8 @@ const ContactPage: React.FC = () => {
 								/>
 								<Input
 									name="email"
+									maxLength={CONTACT_LIMITS.email}
+									required
 									value={formData.email}
 									onChange={handleChange}
 									type="email"
@@ -144,6 +158,7 @@ const ContactPage: React.FC = () => {
 								/>
 								<Input
 									name="phone"
+									maxLength={CONTACT_LIMITS.phone}
 									value={formData.phone}
 									onChange={handleChange}
 									type="phone"
@@ -161,24 +176,34 @@ const ContactPage: React.FC = () => {
 								<SelectContent>
 									<SelectGroup>
 										<SelectLabel>Select a service</SelectLabel>
-										<SelectItem value="Web Development">
-											Web Development
-										</SelectItem>
-										<SelectItem value="UI/UX Design">UI/UX Design</SelectItem>
-										<SelectItem value="Android App Development">
-											Android App Development
-										</SelectItem>
-										<SelectItem value="SEO">SEO</SelectItem>
+										{CONTACT_SERVICES.map((service) => (
+											<SelectItem key={service} value={service}>
+												{service}
+											</SelectItem>
+										))}
 									</SelectGroup>
 								</SelectContent>
 							</Select>
 							{/* textarea */}
 							<Textarea
 								name="message"
+								maxLength={CONTACT_LIMITS.message}
+								required
 								value={formData.message}
 								onChange={handleChange}
 								placeholder="Type your message here."
 								className={`h-[200px]`}
+							/>
+							{/* honeypot: hidden from people and screen readers */}
+							<input
+								type="text"
+								name="referralCode"
+								value={referralCode}
+								onChange={(e) => setReferralCode(e.target.value)}
+								className="hidden"
+								tabIndex={-1}
+								autoComplete="off"
+								aria-hidden="true"
 							/>
 							{/* button */}
 							<div className={`flex justify-center`}>

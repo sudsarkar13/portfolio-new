@@ -1,44 +1,14 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import CountUp from "react-countup";
-import { getGithubStats } from "@/utils/github";
+import { useGithubStats } from "@/hooks/use-github-stats";
 import { FiGithub } from "react-icons/fi";
-import { username } from "@/utils/github";
 
 const Photo: React.FC = () => {
-	const [githubStats, setGithubStats] = useState({
-		collaborations: 0,
-		joinedYear: new Date().getFullYear(),
-	});
-	const [isLoading, setIsLoading] = useState<boolean>(false);
-
-	const fetchStats = async () => {
-		try {
-			setIsLoading(true);
-			// Add type check for username before calling API
-			if (!username) {
-				throw new Error("Username is required");
-			}
-			const stats = await getGithubStats(username);
-			setGithubStats({
-				collaborations: stats.collaborations,
-				joinedYear: stats.joinedYear,
-			});
-		} catch (error) {
-			// console.error("Error fetching GitHub stats:", error);
-		} finally {
-			setIsLoading(false);
-		}
-	};
-
-	useEffect(() => {
-		fetchStats();
-		const intervalId = setInterval(fetchStats, 10000);
-		return () => clearInterval(intervalId);
-	}, []);
+	const { stats: githubStats, isLoading } = useGithubStats();
 
 	const currentYear = new Date().getFullYear();
 	const yearsOnGitHub = currentYear - githubStats.joinedYear;

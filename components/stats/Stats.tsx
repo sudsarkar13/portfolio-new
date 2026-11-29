@@ -1,19 +1,12 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 import CountUp from "react-countup";
-import { getGithubStats } from "@/utils/github";
+import { useGithubStats } from "@/hooks/use-github-stats";
 import { motion } from "framer-motion";
-import { username } from "@/utils/github";
 import { certificates } from "@/data/certificates";
 
 // Types
-interface GithubStats {
-	commitCount: number;
-	collaborations: number;
-	joinedYear: number;
-}
-
 interface Experience {
 	value: number;
 	unit: "Years" | "Months";
@@ -27,13 +20,7 @@ interface StatItem {
 }
 
 const Stats: React.FC = () => {
-	// State
-	const [githubStats, setGithubStats] = useState<GithubStats>({
-		commitCount: 0,
-		collaborations: 0,
-		joinedYear: new Date().getFullYear(),
-	});
-	const [isLoading, setIsLoading] = useState<boolean>(false);
+	const { stats: githubStats, isLoading } = useGithubStats();
 
 	// Calculate experience with decimal precision
 	const calculateExperience = (): Experience => {
@@ -63,32 +50,6 @@ const Stats: React.FC = () => {
 		};
 	};
 
-	// Fetch GitHub stats
-	const fetchStats = async () => {
-		try {
-			setIsLoading(true);
-			if (!username) throw new Error("Username is required");
-
-			const stats = await getGithubStats(username);
-			setGithubStats({
-				commitCount: stats.totalCommits,
-				collaborations: stats.collaborations,
-				joinedYear: stats.joinedYear,
-			});
-		} catch (error) {
-			console.error("Error fetching GitHub stats:", error);
-		} finally {
-			setIsLoading(false);
-		}
-	};
-
-	// Setup periodic stats fetch
-	useEffect(() => {
-		fetchStats();
-		const intervalId = setInterval(fetchStats, 10000);
-		return () => clearInterval(intervalId);
-	}, []);
-
 	const experience = calculateExperience();
 
 	// Stats configuration
@@ -112,7 +73,7 @@ const Stats: React.FC = () => {
 			showPlus: true,
 		},
 		{
-			num: githubStats.commitCount,
+			num: githubStats.totalCommits,
 			text: "GitHub Commits",
 			loading: isLoading,
 		},
