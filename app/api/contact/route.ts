@@ -83,6 +83,9 @@ export async function POST(req: Request) {
 		await transporter.sendMail({
 			from: "admin@sudeeptasarkar.in",
 			to: process.env.EMAIL_USER,
+			// Pressing Reply writes to the visitor. The schema has already
+			// checked that this is a single, valid address.
+			replyTo: email,
 			subject: `New Contact Form Submission from ${name}`,
 			html,
 		});
