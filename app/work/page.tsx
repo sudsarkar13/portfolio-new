@@ -4,7 +4,8 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
-import { ArrowUpRight, Github } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { FiGithub } from "react-icons/fi";
 import {
 	Tooltip,
 	TooltipContent,
@@ -197,7 +198,8 @@ const WorkPage: React.FC = () => {
 										<Tooltip>
 											<TooltipTrigger
 												className={`w-[70px] h-[70px] rounded-full bg-white/5 flex justify-center items-center group`}>
-												<Github
+												<FiGithub
+													size={24}
 													className={`text-white text-3xl group-hover:text-accent`}
 												/>
 											</TooltipTrigger>

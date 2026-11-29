@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import CountUp from "react-countup";
 import { getGithubStats } from "@/utils/github";
-import { Github } from "lucide-react";
+import { FiGithub } from "react-icons/fi";
 import { username } from "@/utils/github";
 
 const Photo: React.FC = () => {
@@ -134,7 +134,7 @@ const Photo: React.FC = () => {
 						}}
 						className="flex flex-col gap-1.5 sm:gap-3">
 						<div className="flex items-center mb-1 sm:mb-2">
-							<Github className="w-4 h-4 sm:w-5 sm:h-5 mr-2 text-white/70" />
+							<FiGithub className="w-4 h-4 sm:w-5 sm:h-5 mr-2 text-white/70" />
 						</div>
 						{stats.map((stat, index) => {
 							return (

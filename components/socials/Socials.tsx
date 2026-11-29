@@ -1,26 +1,31 @@
 import React from "react";
 import Link from "next/link";
-import { Facebook, Github, Instagram, Linkedin } from "lucide-react";
+import {
+	FiFacebook,
+	FiGithub,
+	FiInstagram,
+	FiLinkedin,
+} from "react-icons/fi";
 import { BsWhatsapp as Whatsapp } from "react-icons/bs";
 
 const socials = [
 	{
-		icon: <Facebook />,
+		icon: <FiFacebook size={24} />,
 		link: "https://www.facebook.com/sudeepta.sarkar.589",
 		target: "_blank",
 	},
 	{
-		icon: <Github />,
+		icon: <FiGithub size={24} />,
 		link: "https://github.com/sudsarkar13",
 		target: "_blank",
 	},
 	{
-		icon: <Instagram />,
+		icon: <FiInstagram size={24} />,
 		link: "https://www.instagram.com/sudee.ptasofficial/",
 		target: "_blank",
 	},
 	{
-		icon: <Linkedin />,
+		icon: <FiLinkedin size={24} />,
 		link: "https://www.linkedin.com/in/sudeepta-sarkar",
 		target: "_blank",
 	},
