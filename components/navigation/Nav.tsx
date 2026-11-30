@@ -10,8 +10,8 @@ const links = [
 		path: "/",
 	},
 	{
-		name: "Services",
-		path: "/services",
+		name: "Tools",
+		path: "/tools",
 	},
 	{
 		name: "Resume",
@@ -38,12 +38,15 @@ const Nav: React.FC = () => {
 			<div>
 				<nav className={`flex gap-8`}>
 					{links.map((link, index) => {
+						// also highlighted on pages below it, such as /tools/codefast
+						const isActive =
+							pathname === link.path || pathname.startsWith(`${link.path}/`);
 						return (
 							<Link
 								key={index}
 								href={link.path}
 								className={`${
-									link.path === pathname &&
+									isActive &&
 									"text-accent border-b-2 border-accent"
 								} font-medium hover:text-accent transition-all`}>
 								{link.name}

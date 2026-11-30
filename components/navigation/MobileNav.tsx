@@ -18,8 +18,8 @@ const links = [
 		path: "/",
 	},
 	{
-		name: "Services",
-		path: "/services",
+		name: "Tools",
+		path: "/tools",
 	},
 	{
 		name: "Resume",
@@ -59,12 +59,15 @@ const MobileNav: React.FC = () => {
 				</div>
 				<nav className={`flex flex-col justify-center items-center gap-8`}>
 					{links.map((link, index) => {
+						// also highlighted on pages below it, such as /tools/codefast
+						const isActive =
+							pathname === link.path || pathname.startsWith(`${link.path}/`);
 						return (
 							<Link
 								href={link.path}
 								key={index}
 								className={`${
-									link.path === pathname &&
+									isActive &&
 									"text-accent border-b-2 border-accent"
 								} text-xl hover:text-accent transition-all`}>
 								{link.name}
