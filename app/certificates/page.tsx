@@ -11,7 +11,6 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
-import Link from "next/link";
 import Image from "next/image";
 import WorkSliderBtns from "@/components/buttons/WorkSliderBtns";
 import { certificates } from "@/data/certificates";
@@ -77,21 +76,23 @@ function CertificatesPage() {
 							{/* buttons */}
 							<div className={`flex items-center gap-4`}>
 								{/* link certificate button */}
-								<Link href={certificate.link}>
+								{certificate.link && (
 									<TooltipProvider delayDuration={100}>
 										<Tooltip>
-											<TooltipTrigger
-												className={`w-[70px] h-[70px] rounded-full bg-white/5 flex justify-center items-center group`}>
-												<ArrowUpRight
-													className={`text-white text-3xl group-hover:text-accent`}
-												/>
+											<TooltipTrigger asChild>
+												<a
+													href={certificate.link}
+													aria-label="certificate link"
+													className={`w-[70px] h-[70px] rounded-full bg-white/5 flex justify-center items-center group`}>
+													<ArrowUpRight className={`text-white text-3xl group-hover:text-accent`} />
+												</a>
 											</TooltipTrigger>
 											<TooltipContent>
 												<p>certificate link</p>
 											</TooltipContent>
 										</Tooltip>
 									</TooltipProvider>
-								</Link>
+								)}
 							</div>
 						</div>
 					</div>

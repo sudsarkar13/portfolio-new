@@ -5,6 +5,7 @@ import CountUp from "react-countup";
 import { useGithubStats } from "@/hooks/use-github-stats";
 import { motion } from "framer-motion";
 import { certificates } from "@/data/certificates";
+import { tools } from "@/data/tools";
 
 // Types
 interface Experience {
@@ -60,7 +61,7 @@ const Stats: React.FC = () => {
 			showPlus: experience.unit === "Years",
 		},
 		{
-			num: 4,
+			num: tools.length,
 			text: "Projects Completed",
 		},
 		{

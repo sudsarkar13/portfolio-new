@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import { motion } from "framer-motion";
+import { LEGAL_UPDATED } from "@/lib/site";
 
 const Cancellations: React.FC = () => {
 	return (
@@ -22,7 +23,7 @@ const Cancellations: React.FC = () => {
 
 						<div className="text-white/80 space-y-8 text-sm xl:text-base leading-relaxed">
 							<p className="text-white/60 mb-12">
-								Last updated: {new Date().toLocaleDateString()}
+								Last updated: {LEGAL_UPDATED}
 							</p>
 
 							<section>

@@ -12,7 +12,6 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
-import Link from "next/link";
 import Image from "next/image";
 import WorkSliderBtns from "@/components/buttons/WorkSliderBtns";
 
@@ -21,8 +20,7 @@ const projects = [
 		num: "01",
 		category: "Ubuntu",
 		title: "Lenovo Dark Grub 4K",
-		description:
-			"A shellscript tool to seamlessly setup a fully optimized Ubuntu Desktop for web development.",
+		description: "A dark 4K boot menu theme for Lenovo computers running Linux.",
 		stack: [{ name: "Ubuntu" }, { name: "GRUB" }, { name: "Open Source" }],
 		image: "/assets/projects/p1.png",
 		live: "https://www.gnome-look.org/p/1941975",
@@ -176,39 +174,40 @@ const WorkPage: React.FC = () => {
 							<div className={`border border-white/20`}></div>
 							{/* buttons */}
 							<div className={`flex items-center gap-4`}>
+								<TooltipProvider delayDuration={100}>
 								{/* live project button */}
-								<Link href={project.live}>
-									<TooltipProvider delayDuration={100}>
-										<Tooltip>
-											<TooltipTrigger
+								{project.live && (
+									<Tooltip>
+										<TooltipTrigger asChild>
+											<a
+												href={project.live}
+												aria-label="Live Project"
 												className={`w-[70px] h-[70px] rounded-full bg-white/5 flex justify-center items-center group`}>
-												<ArrowUpRight
-													className={`text-white text-3xl group-hover:text-accent`}
-												/>
-											</TooltipTrigger>
-											<TooltipContent>
-												<p>Live Project</p>
-											</TooltipContent>
-										</Tooltip>
-									</TooltipProvider>
-								</Link>
+												<ArrowUpRight className={`text-white text-3xl group-hover:text-accent`} />
+											</a>
+										</TooltipTrigger>
+										<TooltipContent>
+											<p>Live Project</p>
+										</TooltipContent>
+									</Tooltip>
+								)}
 								{/* github project button */}
-								<Link href={project.github}>
-									<TooltipProvider delayDuration={100}>
-										<Tooltip>
-											<TooltipTrigger
+								{project.github && (
+									<Tooltip>
+										<TooltipTrigger asChild>
+											<a
+												href={project.github}
+												aria-label="Github Repository"
 												className={`w-[70px] h-[70px] rounded-full bg-white/5 flex justify-center items-center group`}>
-												<FiGithub
-													size={24}
-													className={`text-white text-3xl group-hover:text-accent`}
-												/>
-											</TooltipTrigger>
-											<TooltipContent>
-												<p>Github Repository</p>
-											</TooltipContent>
-										</Tooltip>
-									</TooltipProvider>
-								</Link>
+												<FiGithub size={24} className={`text-white group-hover:text-accent`} />
+											</a>
+										</TooltipTrigger>
+										<TooltipContent>
+											<p>Github Repository</p>
+										</TooltipContent>
+									</Tooltip>
+								)}
+								</TooltipProvider>
 							</div>
 						</div>
 					</div>

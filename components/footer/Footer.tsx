@@ -78,20 +78,6 @@ const Footer: React.FC = () => {
 							</li>
 							<li>
 								<Link
-									href="/#"
-									className="text-white/60 hover:text-accent transition-colors duration-300 text-sm">
-									Personal Blog
-								</Link>
-							</li>
-							<li>
-								<Link
-									href="/#"
-									className="text-white/60 hover:text-accent transition-colors duration-300 text-sm">
-									Community Blog
-								</Link>
-							</li>
-							<li>
-								<Link
 									href="/tools"
 									className="text-white/60 hover:text-accent transition-colors duration-300 text-sm">
 									Developer Tools

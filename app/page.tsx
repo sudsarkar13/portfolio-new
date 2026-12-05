@@ -3,7 +3,6 @@
 import React from "react";
 import { Button } from "@/components/ui/button";
 import { Download } from "lucide-react";
-import Link from "next/link";
 import Socials from "@/components/socials/Socials";
 import Photo from "@/components/photo/Photo";
 import { motion } from "framer-motion";
@@ -54,17 +53,22 @@ const Home: React.FC = () => {
 								transition: { delay: 2, duration: 0.4, ease: "easeIn" },
 							}}
 							className={`flex flex-col xl:flex-row gap-8 items-center`}>
-							<Link href={`/files/Resume.pdf`} target="_blank">
-								<Button
-									variant={`outline`}
-									size={`lg`}
-									className={`flex items-center justify-center gap-2`}>
+							<Button
+								asChild
+								variant={`outline`}
+								size={`lg`}
+								className={`flex items-center justify-center gap-2`}>
+								{/* a plain link: the router must not try to preload a PDF */}
+								<a
+									href="/files/Resume.pdf"
+									target="_blank"
+									rel="noopener noreferrer">
 									<span>Download Resume</span>
 									<span className={`animate-bounce`}>
 										<Download className={`text-xl`} />
 									</span>
-								</Button>
-							</Link>
+								</a>
+							</Button>
 							<div className={`mb-8 xl:mb-0`}>
 								<Socials
 									containerStyles={`flex gap-6`}
