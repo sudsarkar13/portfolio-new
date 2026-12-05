@@ -41,14 +41,6 @@ export {
 	CardContent,
 } from "./card";
 export {
-	type CarouselApi,
-	Carousel,
-	CarouselContent,
-	CarouselItem,
-	CarouselPrevious,
-	CarouselNext,
-} from "./carousel";
-export {
 	ChartContainer,
 	ChartTooltip,
 	ChartTooltipContent,
@@ -222,32 +214,6 @@ export {
 	SheetTitle,
 	SheetDescription,
 } from "./sheet";
-export {
-	Sidebar,
-	SidebarContent,
-	SidebarFooter,
-	SidebarGroup,
-	SidebarGroupAction,
-	SidebarGroupContent,
-	SidebarGroupLabel,
-	SidebarHeader,
-	SidebarInput,
-	SidebarInset,
-	SidebarMenu,
-	SidebarMenuAction,
-	SidebarMenuBadge,
-	SidebarMenuButton,
-	SidebarMenuItem,
-	SidebarMenuSkeleton,
-	SidebarMenuSub,
-	SidebarMenuSubButton,
-	SidebarMenuSubItem,
-	SidebarProvider,
-	SidebarRail,
-	SidebarSeparator,
-	SidebarTrigger,
-	useSidebar,
-} from "./sidebar";
 export { Skeleton } from "./skeleton";
 export { Slider } from "./slider";
 export { Toaster } from "./sonner";
